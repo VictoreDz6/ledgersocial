@@ -1,0 +1,70 @@
+name: Dependency and license inventory
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "package.json"
+      - "server/package.json"
+      - ".github/workflows/ip-audit.yml"
+      - "docs/INTELLECTUAL-PROPERTY-AUDIT.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ip-audit-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    name: Generate dependency and license evidence
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Create reproducible dependency lockfiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p audit-output
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          (cd server && npm install --package-lock-only --ignore-scripts --no-audit --no-fund)
+          cp package-lock.json audit-output/root-package-lock.json
+          cp server/package-lock.json audit-output/server-package-lock.json
+
+      - name: Install dependencies without lifecycle scripts
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --ignore-scripts --no-audit --no-fund
+          (cd server && npm ci --ignore-scripts --no-audit --no-fund)
+
+      - name: Generate full dependency license inventories
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx --yes --ignore-scripts license-checker --json --out audit-output/root-licenses.json
+          (cd server && npx --yes --ignore-scripts license-checker --json --out ../audit-output/server-licenses.json)
+
+      - name: Capture vulnerability audit results
+        shell: bash
+        run: |
+          npm audit --json > audit-output/root-npm-audit.json || true
+          (cd server && npm audit --json > ../audit-output/server-npm-audit.json) || true
+
+      - name: Upload evidence for human review
+        uses: actions/upload-artifact@v4
+        with:
+          name: ledgersocial-dependency-license-audit
+          path: audit-output/
+          if-no-files-found: error
+          retention-days: 30
