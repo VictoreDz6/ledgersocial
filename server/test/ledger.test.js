@@ -66,6 +66,22 @@ test('normalizes exact decimal strings and balances each asset independently', (
   ] })), (error) => error instanceof LedgerError && error.code === 'unbalanced_transaction');
 });
 
+test('canonical idempotency hash ignores entry ordering and decimal formatting', () => {
+  const first = normalizePosting(validPosting());
+  const reversed = normalizePosting(validPosting({ entries: [
+    { accountId: B, assetCode: 'usd', direction: 'CREDIT', amount: '10.2500000000000000010' },
+    { accountId: A, assetCode: 'usd', direction: 'DEBIT', amount: '10.250000000000000001' },
+  ] }));
+  assert.equal(first.requestHash, reversed.requestHash);
+});
+
+test('each asset must balance independently', () => {
+  assert.throws(() => normalizePosting(validPosting({ entries: [
+    { accountId: A, assetCode: 'USD', direction: 'debit', amount: '10' },
+    { accountId: B, assetCode: 'EUR', direction: 'credit', amount: '10' },
+  ] })), (error) => error instanceof LedgerError && error.code === 'unbalanced_transaction');
+});
+
 test('posting is atomic, writes entries, and finalizes only after all entries', async () => {
   const pool = fakePool();
   const service = createLedgerService(pool);
