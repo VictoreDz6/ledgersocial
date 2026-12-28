@@ -1,6 +1,6 @@
 -- Double-entry posting invariants. This migration does not enable any public money-movement endpoint.
 ALTER TABLE ledger_transactions
-  ADD COLUMN request_hash CHAR(64);
+  ADD COLUMN request_hash VARCHAR(64);
 
 -- Existing historical rows, if any, cannot be safely replayed through the new service.
 -- The service rejects an idempotency-key collision when the stored hash is NULL/different.
