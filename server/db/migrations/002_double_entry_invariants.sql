@@ -72,7 +72,7 @@ FOR EACH ROW EXECUTE FUNCTION ledger_guard_transaction();
 CREATE OR REPLACE FUNCTION ledger_guard_account()
 RETURNS TRIGGER
 LANGUAGE plpgsql
-AS $
+AS $$
 BEGIN
   IF NEW.user_id IS DISTINCT FROM OLD.user_id
      OR NEW.asset_code IS DISTINCT FROM OLD.asset_code
@@ -81,7 +81,7 @@ BEGIN
   END IF;
   RETURN NEW;
 END;
-$;
+$$;
 
 CREATE TRIGGER ledger_accounts_guard
 BEFORE UPDATE ON ledger_accounts
