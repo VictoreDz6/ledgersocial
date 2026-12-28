@@ -3,45 +3,46 @@
 LedgerSocial is a social network for crypto traders — follow top traders, copy their trades, stake for yield, and track cumulative returns in one feed. Trading talk becomes trading action.
 
 ## Quick summary
-A small client-side prototype built with React + Vite demonstrating core UIs for a crypto social / copy‑trading product: feed, copy trading, staking, invest pools, drops, referrals, and a simulated wallet. The app uses in-memory/sample data and a simple storage abstraction (window.storage) that is stubbed to use localStorage for local development.
+A React + Vite client-side prototype demonstrating a crypto social / copy-trading product: feed, copy trading, staking, investment pools, drops, referrals, and a simulated wallet. The UI uses sample data and local browser storage.
 
 ## Stack
-- Language: JavaScript (React)
-- Framework / runtime: React 18 + Vite
-- Notable libraries: lucide-react (icons), recharts (charts)
+- React 18 + Vite
+- Express API scaffold in `server/`
+- Node.js 20 or newer
 
-## Run locally
-1. Install dependencies
+## Run the frontend
 
 ```bash
 npm install
-```
-
-2. Start dev server (Vite)
-
-```bash
 npm run dev
 ```
 
-Open the printed local URL (usually http://localhost:5173).
+Build the production frontend with `npm run build`.
 
-3. Build for production
+## Run the API scaffold
 
 ```bash
-npm run build
-npm run preview
+cd server
+npm install
+cp .env.example .env
+npm test
+npm start
 ```
 
-## Notes for developers
-- The UI and demo data live in `src/App.jsx` (large single-file prototype). `src/main.jsx` bootstraps the app and provides a `window.storage` stub backed by `localStorage` so the demo can persist state locally during development.
+The API health check is available at `http://localhost:3001/api/health`.
 
-  - If you integrate a real backend, replace or augment the `window.storage` implementation in `src/main.jsx` with calls to your API (or initialize `window.storage` before mounting the app). See the comment in `src/main.jsx` for context.
+## Important financial-safety status
 
-- The app is intentionally client-side and simulated; no real funds or network connections are used.
+This repository is still a prototype. The frontend wallet, balances, market data, staking, and copy-trading screens use simulated/sample data. They do not represent real assets or live exchange activity.
 
-## Suggested next changes (I can make these)
-- Split `src/App.jsx` into smaller components (Feed, Wallet, CopyTrading, etc.) to improve maintainability.
-- Add a basic GitHub Actions workflow to run `npm run build` on push/PR.
-- Add unit/visual tests (Vitest / Playwright) for UI regression coverage.
+The API currently exposes only a health endpoint. Withdrawal creation and listing deliberately return HTTP 503. This replaces the previous demo withdrawal worker, which could report fabricated transaction IDs as successful and exposed a global list of withdrawal records without user authentication.
 
-If you want, I can implement any of the suggestions above — tell me which and I'll create a branch and PR with the changes.
+Do not enable deposits, withdrawals, trading, staking, or custody with real funds until the project has, at minimum:
+- verified user authentication and per-user authorization;
+- a durable transactional database and auditable double-entry ledger;
+- idempotent payment webhooks and reconciliation;
+- a reviewed custody/payment provider integration with secrets managed outside source control;
+- rate limits, monitoring, incident response, and independent security review;
+- legal and compliance review for the jurisdictions in which the service will operate.
+
+Configure browser origins through `server/.env` using the exact comma-separated `CORS_ORIGINS` values. Never commit real secrets or production credentials.
