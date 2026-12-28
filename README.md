@@ -52,12 +52,12 @@ This is not a live financial platform. Frontend balances, prices, staking, and c
 
 Before enabling any real funds, the project still needs independent security review, robust ledger invariants and reconciliation, payment/custody provider integration, webhook signature verification and idempotency, operational monitoring, secrets management, and legal/compliance review for each operating jurisdiction. Never commit real secrets or production credentials.
 
-## License
+## Licensing status — decision pending
 
-LedgerSocial is licensed under the GNU Affero General Public License, version 3 (AGPL-3.0-only). See [LICENSE](./LICENSE). If you modify the program and make it available for users to interact with over a network, section 13 requires you to offer those users access to the Corresponding Source of your modified version. Commercial use is permitted subject to the license terms.
+LedgerSocial is evaluating a **source-available community license plus a separate commercial license**. The intention is to permit community participation under clearly defined non-commercial/community terms, while companies operating LedgerSocial as a commercial service must first obtain a signed commercial license and operating agreement.
 
-## Commercial operating model (draft)
+The proposed commercial economics are **15% of Net Profit to the LedgerSocial rights holder and 85% to the operating company**. Net Profit means revenue attributable to the covered service less only documented, reasonable, directly attributable and contractually permitted costs. Reporting, payment, audit, anti-circumvention, territory, term and dispute provisions must be agreed in the signed documents.
 
-The project's proposed commercial split is **15% of Net Profit to LedgerSocial and 85% to the operating company** under a separate written agreement signed by both parties. Net Profit is calculated after only documented, reasonable, directly attributable and contractually permitted costs. The working agreement draft is [COMMERCIAL-OPERATING-AGREEMENT-DRAFT.md](./COMMERCIAL-OPERATING-AGREEMENT-DRAFT.md).
+**No final license is in force through this proposal.** The AGPL text previously considered is not adopted because AGPL does not impose the proposed 15% share on every commercial user. The temporary [LICENSE status notice](./LICENSE) explains that no project-wide license grant has yet been approved. See [COMMUNITY-AND-COMMERCIAL-LICENSING-PROPOSAL.md](./COMMUNITY-AND-COMMERCIAL-LICENSING-PROPOSAL.md).
 
-This is a proposed contract term, not a condition added to AGPL-3.0-only. The AGPL license does not require every commercial user to pay this share; an unsigned draft does not bind anyone. Do not represent the 15% share as universally enforceable while the project is offered under AGPL. Any change to a source-available or dual-licensing model requires specialist legal review and a clear rights basis for all included contributions.
+Do not assume that viewing or downloading this public repository grants permission to use or operate the software. The rights holder must verify ownership and third-party rights, obtain any required contributor permissions, and have qualified counsel review the final terms before issuing a license or accepting code contributions under the new model.
