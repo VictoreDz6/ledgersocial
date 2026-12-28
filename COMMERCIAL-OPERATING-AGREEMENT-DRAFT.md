@@ -1,7 +1,7 @@
 # LedgerSocial Commercial Operating Agreement — Draft
 
 > **Draft for discussion and legal review only. Not an offer, signed agreement, or legal advice.**
-> This document is a starting point for a separate written agreement with an operating company. It does not amend, replace, or add conditions to the GNU AGPL-3.0-only license.
+> This document is a starting point for a separate written agreement with an operating company. It is intended to accompany a separate commercial software license. Neither document is effective unless completed and signed by the relevant rights holder and operator. The proposed community license and commercial license are not yet approved.
 
 ## 1. Parties and scope
 
@@ -56,9 +56,9 @@ This agreement does not authorize custody of customer funds, deposits, withdrawa
 
 ## 8. Intellectual property and open-source license
 
-This agreement does not transfer ownership of LedgerSocial intellectual property. Any software rights are governed by the applicable software license or a separate written commercial license signed by the relevant rights holders. Nothing in this draft changes the rights granted to recipients under AGPL-3.0-only. A separate commercial agreement must be structured so it does not purport to withdraw or contradict rights already granted under an open-source license.
+This agreement does not transfer ownership of LedgerSocial intellectual property. Any software rights are governed by the applicable software license or a separate written commercial license signed by the relevant rights holders. This draft does not withdraw or override any rights that may already have been validly granted to recipients. Before issuing a commercial license, the rights holder must verify the copyright chain and identify any pre-existing licenses or third-party components. The final commercial license must be consistent with all rights previously granted.
 
-A company that has not signed a separate agreement is not bound by this draft or by the 15% / 85% commercial arrangement merely because it can view or download this repository.
+A company that has not signed the final commercial license and operating agreement is not bound by this draft or by the 15% / 85% commercial arrangement merely because it can view this repository. Conversely, the rights holder must not represent that a company is authorized to commercially operate the software unless the required license has actually been granted.
 
 ## 9. Termination and final accounting
 
@@ -82,4 +82,4 @@ The signed agreement should specify its initial term, renewal, termination right
 
 ---
 
-**Important licensing limitation:** AGPL-3.0-only permits commercial use subject to its terms; it does not impose this 15% share on every commercial user. Section 12 also warns against imposing contradictory conditions on recipients' AGPL rights, while section 13 addresses source availability for modified network services. If LedgerSocial intends the 15% share to be mandatory for every commercial operator, do not publish or merge an AGPL grant on the assumption that this draft achieves that result. Obtain specialist open-source counsel advice on a source-available/commercial licensing model and contributor rights before choosing that route.
+**Important status:** This draft does not itself grant software rights or bind any operator. The intended structure is a source-available community license plus a separately signed commercial license and operating agreement. The proposed 15% / 85% split applies only to the commercial operators and services expressly covered by signed documents. Qualified counsel must settle enforceability, scope, governing law, consumer/user rights, competition issues, tax treatment and cross-border payment requirements before signature.
