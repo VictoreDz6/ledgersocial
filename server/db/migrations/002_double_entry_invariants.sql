@@ -68,6 +68,25 @@ CREATE TRIGGER ledger_transactions_guard
 BEFORE UPDATE OR DELETE ON ledger_transactions
 FOR EACH ROW EXECUTE FUNCTION ledger_guard_transaction();
 
+-- Ledger account identity and asset denomination are permanent once created.
+CREATE OR REPLACE FUNCTION ledger_guard_account()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $
+BEGIN
+  IF NEW.user_id IS DISTINCT FROM OLD.user_id
+     OR NEW.asset_code IS DISTINCT FROM OLD.asset_code
+     OR NEW.account_kind IS DISTINCT FROM OLD.account_kind THEN
+    RAISE EXCEPTION 'ledger account identity and asset are immutable' USING ERRCODE = '55000';
+  END IF;
+  RETURN NEW;
+END;
+$;
+
+CREATE TRIGGER ledger_accounts_guard
+BEFORE UPDATE ON ledger_accounts
+FOR EACH ROW EXECUTE FUNCTION ledger_guard_account();
+
 CREATE OR REPLACE FUNCTION ledger_guard_entry()
 RETURNS TRIGGER
 LANGUAGE plpgsql
