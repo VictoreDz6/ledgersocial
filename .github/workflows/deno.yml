@@ -1,8 +1,8 @@
-name: Frontend CI
+name: Frontend and API CI
 
 on:
   push:
-    branches: ["main", "fix/**", "chore/**"]
+    branches: ["main", "fix/**", "chore/**", "security/**"]
   pull_request:
     branches: ["main"]
 
@@ -10,12 +10,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: frontend-ci-${{ github.workflow }}-${{ github.ref }}
+  group: ledger-ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Install dependencies and build Vite app
+  frontend:
+    name: Build Vite frontend
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -29,8 +29,31 @@ jobs:
           cache: npm
           cache-dependency-path: package.json
 
-      - name: Install dependencies
+      - name: Install frontend dependencies
         run: npm install --no-audit --no-fund
 
       - name: Build production bundle
         run: npm run build
+
+  api:
+    name: Test API safety baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: server/package.json
+
+      - name: Install API dependencies
+        working-directory: server
+        run: npm install --no-audit --no-fund
+
+      - name: Run API tests
+        working-directory: server
+        run: npm test

@@ -1,83 +1,71 @@
 const express = require('express');
 const cors = require('cors');
-const { v4: uuidv4 } = require('uuid');
-const db = require('./simple-db');
-const payment = require('./payment-adapter');
 require('dotenv').config();
 
-db.init();
+function createApp() {
+  const app = express();
+  const allowedOrigins = new Set(
+    (process.env.CORS_ORIGINS || '')
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean),
+  );
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+  app.disable('x-powered-by');
+  app.use((req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+    next();
+  });
 
-const QUEUE = [];
-let processing = false;
+  app.use(cors({
+    origin(origin, callback) {
+      // Requests without an Origin header are server-to-server or local health checks.
+      if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+      return callback(null, false);
+    },
+    methods: ['GET', 'POST', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
+    optionsSuccessStatus: 204,
+  }));
+  app.use(express.json({ limit: '16kb', strict: true }));
 
-async function processQueue() {
-  if (processing) return;
-  processing = true;
-  while (QUEUE.length > 0) {
-    const job = QUEUE.shift();
-    try {
-      db.updateWithdrawal(job.id, { status: 'processing', updatedAt: new Date().toISOString() });
-      const result = await payment.sendWithdrawal(job);
-      if (result && result.success) {
-        db.updateWithdrawal(job.id, { status: 'completed', txHash: result.txId, message: result.message, updatedAt: new Date().toISOString() });
-      } else {
-        db.updateWithdrawal(job.id, { status: 'failed', message: (result && result.message) || 'unknown error', updatedAt: new Date().toISOString() });
-      }
-    } catch (err) {
-      db.updateWithdrawal(job.id, { status: 'failed', message: err.message, updatedAt: new Date().toISOString() });
+  app.get('/api/health', (req, res) => {
+    res.status(200).json({ status: 'ok', service: 'ledgersocial-api' });
+  });
+
+  // Financial endpoints are intentionally fail-closed. The previous implementation
+  // generated fake transaction hashes and exposed every user's withdrawal records.
+  // Re-enable only after authentication, authorization, durable ledgering, and a
+  // reviewed custody/payment-provider integration are implemented.
+  const financialFeatureDisabled = (req, res) => res.status(503).json({
+    error: 'financial_operations_unavailable',
+    message: 'Withdrawals are disabled until secure authentication and a verified payment or custody provider are configured.',
+  });
+  app.all(['/api/withdrawals', '/api/withdrawals/:id'], financialFeatureDisabled);
+
+  app.use((req, res) => res.status(404).json({ error: 'not_found' }));
+  app.use((err, req, res, next) => {
+    if (res.headersSent) return next(err);
+    if (err && (err.type === 'entity.too.large' || err.type === 'entity.parse.failed')) {
+      return res.status(err.type === 'entity.too.large' ? 413 : 400).json({
+        error: err.type === 'entity.too.large' ? 'payload_too_large' : 'invalid_json',
+      });
     }
-    // small delay between jobs
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  processing = false;
+    return res.status(500).json({ error: 'internal_server_error' });
+  });
+
+  return app;
 }
 
-// create a withdrawal request
-app.post('/api/withdrawals', (req, res) => {
-  const { asset, amount, recipient, note } = req.body || {};
-  if (!asset || !amount || !recipient) return res.status(400).json({ error: 'asset, amount and recipient are required' });
-  const num = Number(amount);
-  if (!Number.isFinite(num) || num <= 0) return res.status(400).json({ error: 'amount must be a positive number' });
-  // basic ETH address validation for ETH
-  if (asset === 'ETH' && !/^0x[a-fA-F0-9]{40}$/.test(recipient)) return res.status(400).json({ error: 'invalid ETH recipient address' });
+const app = createApp();
+const port = Number(process.env.PORT || 3001);
 
-  const id = uuidv4();
-  const rec = {
-    id,
-    userId: 'demo-user',
-    asset,
-    amount: num,
-    recipient,
-    note: note || null,
-    status: 'queued',
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  };
+if (require.main === module) {
+  app.listen(port, () => console.log(`LedgerSocial API listening on port ${port}`));
+}
 
-  db.createWithdrawal(rec);
-  QUEUE.push(rec);
-  // kick the worker
-  processQueue().catch((e) => console.error('queue processor error', e));
-
-  res.status(201).json({ id: rec.id, status: rec.status, createdAt: rec.createdAt });
-});
-
-// list withdrawals (demo: returns all)
-app.get('/api/withdrawals', (req, res) => {
-  const all = db.listWithdrawals();
-  res.json(all);
-});
-
-// get one
-app.get('/api/withdrawals/:id', (req, res) => {
-  const w = db.getWithdrawal(req.params.id);
-  if (!w) return res.status(404).json({ error: 'not found' });
-  res.json(w);
-});
-
-const port = process.env.PORT || 3001;
-app.listen(port, () => console.log(`ledger-social demo withdrawals server listening on ${port}`));
+module.exports = { app, createApp };
