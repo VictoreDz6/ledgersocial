@@ -51,3 +51,7 @@ This is an internal foundation only: no HTTP route exposes ledger posting, no ba
 This is not a live financial platform. Frontend balances, prices, staking, and copy-trading remain simulated. Deposit, withdrawal, trade, and staking API routes deliberately return HTTP 503. The ledger tables are schema foundations only; there is no public posting API, reconciliation process, custody provider, or real-money integration.
 
 Before enabling any real funds, the project still needs independent security review, robust ledger invariants and reconciliation, payment/custody provider integration, webhook signature verification and idempotency, operational monitoring, secrets management, and legal/compliance review for each operating jurisdiction. Never commit real secrets or production credentials.
+
+## License
+
+LedgerSocial is licensed under the GNU Affero General Public License, version 3 (AGPL-3.0-only). See [LICENSE](./LICENSE). If you modify the program and make it available for users to interact with over a network, section 13 requires you to offer those users access to the Corresponding Source of your modified version. Commercial use is permitted subject to the license terms.
