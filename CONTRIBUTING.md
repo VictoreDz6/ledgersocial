@@ -44,10 +44,18 @@ All changes to `main` require maintainer review and passing CI. A pull request i
 - Database migrations must be additive where practical, reviewed, tested, and documented with rollback considerations.
 - Do not weaken authentication, authorization, rate limits, ledger invariants, or financial feature disablement without explicit maintainer approval.
 
-## License and contributions
+## License and contributions — temporarily restricted
 
-LedgerSocial is proposed to be licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only); see the root `LICENSE` file. Contributions accepted under the current contribution terms are licensed under AGPL-3.0-only, and contributors retain copyright in their contributions.
+The project is evaluating a source-available community license and a separate commercial license. The final terms have not been approved. See [COMMUNITY-AND-COMMERCIAL-LICENSING-PROPOSAL.md](./COMMUNITY-AND-COMMERCIAL-LICENSING-PROPOSAL.md).
 
-**Commercial relicensing is not currently authorized by the contribution process.** A future commercial or dual-licensing program would require a separately signed Contributor License Agreement (CLA), or another documented rights arrangement, from each relevant contributor before their contributions could be included in a differently licensed distribution. The optional [CLA draft](./CONTRIBUTOR-LICENSE-AGREEMENT-DRAFT.md) is a discussion document only; it is not in force, and a pull request alone does not constitute acceptance or signature. Existing contributions are not retroactively covered.
+Until the rights holder publishes the final reviewed license and contribution agreement:
 
-The proposed operator revenue split is 15% of Net Profit to LedgerSocial and 85% to the operating company, but only where both parties sign a separate commercial operating agreement. See [COMMERCIAL-OPERATING-AGREEMENT-DRAFT.md](./COMMERCIAL-OPERATING-AGREEMENT-DRAFT.md). This arrangement is not imposed by AGPL-3.0-only and does not bind unsigned third parties. Because AGPL grants rights directly to recipients, the project must not claim that every commercial AGPL user owes the 15% share. Obtain specialist legal review before adopting a source-available or dual-licensing model.
+- You may open issues, discuss proposals, and submit pull requests for review, but do not assume a contribution is accepted or that any license grant has been made.
+- Maintainers must not merge third-party code, designs, documentation, or other copyrightable contributions unless the applicable rights and written permissions are clear.
+- Do not submit code copied from third-party projects unless its origin and license are documented and approved.
+- A pull request, checkbox, silence, or GitHub username is not a signed CLA or assignment.
+- Existing contributions are not retroactively relicensed. Obtain valid written permission from each relevant rights holder before including their work in a differently licensed distribution.
+
+The proposed commercial model requires a separate signed commercial license and operating agreement for each covered commercial operator. The proposed economic split is 15% of Net Profit to LedgerSocial and 85% to the operator. AGPL-3.0-only is not adopted and must not be used to imply this obligation.
+
+The [Contributor License Agreement draft](./CONTRIBUTOR-LICENSE-AGREEMENT-DRAFT.md) and [commercial operating agreement draft](./COMMERCIAL-OPERATING-AGREEMENT-DRAFT.md) are discussion documents only. They are not in force and require specialist legal review, completion of party details, and explicit signature before they can bind anyone.
