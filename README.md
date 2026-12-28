@@ -1,14 +1,6 @@
-# ledgersocial
+# LedgerSocial
 
-LedgerSocial is a social network for crypto traders — follow top traders, copy their trades, stake for yield, and track cumulative returns in one feed. Trading talk becomes trading action.
-
-## Quick summary
-A React + Vite client-side prototype demonstrating a crypto social / copy-trading product: feed, copy trading, staking, investment pools, drops, referrals, and a simulated wallet. The UI uses sample data and local browser storage.
-
-## Stack
-- React 18 + Vite
-- Express API scaffold in `server/`
-- Node.js 20 or newer
+LedgerSocial is a crypto-trading social product prototype. The React/Vite interface still uses sample market data and simulated wallet, staking, and copy-trading displays.
 
 ## Run the frontend
 
@@ -17,32 +9,33 @@ npm install
 npm run dev
 ```
 
-Build the production frontend with `npm run build`.
+## Run the API
 
-## Run the API scaffold
+Requirements: Node.js 20+ and PostgreSQL 14+.
 
 ```bash
 cd server
 npm install
 cp .env.example .env
+# Create a PostgreSQL database named ledgersocial and set DATABASE_URL in .env.
+npm run db:migrate
 npm test
 npm start
 ```
 
-The API health check is available at `http://localhost:3001/api/health`.
+The API health endpoint is `GET /api/health`. Configure exact browser origins with `CORS_ORIGINS`.
 
-## Important financial-safety status
+## Authentication foundation
 
-This repository is still a prototype. The frontend wallet, balances, market data, staking, and copy-trading screens use simulated/sample data. They do not represent real assets or live exchange activity.
+- Registration and login use bcrypt password hashing and opaque random session tokens.
+- Only SHA-256 hashes of session tokens are stored in PostgreSQL.
+- Sessions are delivered in HttpOnly, SameSite=Strict cookies; production cookies require HTTPS.
+- Session expiry is seven days. Logout revokes the server-side session.
+- Auth endpoints are rate-limited. Email addresses are normalized to lowercase.
+- The schema migration creates users, sessions, and initial double-entry ledger tables.
 
-The API currently exposes only a health endpoint. Withdrawal creation and listing deliberately return HTTP 503. This replaces the previous demo withdrawal worker, which could report fabricated transaction IDs as successful and exposed a global list of withdrawal records without user authentication.
+## Financial safety status
 
-Do not enable deposits, withdrawals, trading, staking, or custody with real funds until the project has, at minimum:
-- verified user authentication and per-user authorization;
-- a durable transactional database and auditable double-entry ledger;
-- idempotent payment webhooks and reconciliation;
-- a reviewed custody/payment provider integration with secrets managed outside source control;
-- rate limits, monitoring, incident response, and independent security review;
-- legal and compliance review for the jurisdictions in which the service will operate.
+This is not a live financial platform. Frontend balances, prices, staking, and copy-trading remain simulated. Deposit, withdrawal, trade, and staking API routes deliberately return HTTP 503. The ledger tables are schema foundations only; there is no posting API, reconciliation process, custody provider, or real-money integration.
 
-Configure browser origins through `server/.env` using the exact comma-separated `CORS_ORIGINS` values. Never commit real secrets or production credentials.
+Before enabling any real funds, the project still needs independent security review, robust ledger invariants and reconciliation, payment/custody provider integration, webhook signature verification and idempotency, operational monitoring, secrets management, and legal/compliance review for each operating jurisdiction. Never commit real secrets or production credentials.
