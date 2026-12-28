@@ -46,4 +46,4 @@ All changes to `main` require maintainer review and passing CI. A pull request i
 
 ## License and contributions
 
-The repository currently has no declared open-source license. Until the maintainers add and announce a license, public visibility does not grant permission to reuse, redistribute, or relicense project code. By submitting a contribution, you confirm that you have the right to submit it; maintainers will clarify the project's contribution licensing terms before accepting substantial external contributions.
+LedgerSocial is licensed under the GNU Affero General Public License, version 3 only (AGPL-3.0-only); see the root `LICENSE` file. Contributions intended for inclusion in LedgerSocial are submitted under the same license. Contributors retain copyright in their own contributions while granting the permissions required by AGPL-3.0-only. By submitting a pull request, you confirm that you have the right to submit the contribution under these terms. No separate Contributor License Agreement (CLA) is currently used.
