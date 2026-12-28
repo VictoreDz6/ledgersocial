@@ -1,6 +1,6 @@
 # LedgerSocial Contributor License Agreement — Draft
 
-> **Draft for legal review. This document has no effect unless a contributor knowingly agrees to it in writing. Do not treat a pull request checkbox or silence as signature.**
+> **Discussion draft only. Not effective, not an offer, and not legal advice. Do not ask contributors to sign until qualified counsel has aligned this document with the final community and commercial licenses. A pull request, checkbox, silence or GitHub username is not a signature.**
 
 ## 1. Parties
 
@@ -14,7 +14,7 @@ This agreement is between [contributor legal name] ("Contributor") and [rights-h
 
 Contributor retains ownership of the copyright in each Contribution. Contributor grants Project Rights Holder a perpetual, worldwide, non-exclusive, irrevocable, transferable, royalty-free copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, distribute, make available, sublicense, and otherwise use the Contribution.
 
-This grant is intended to allow Project Rights Holder to distribute Contributions under AGPL-3.0-only and, where Project Rights Holder has the necessary rights and has separately chosen to do so, under additional commercial or other licensing terms.
+This grant is intended to permit Project Rights Holder, where the final agreement expressly authorizes it, to distribute Contributions under the approved community license and a separate commercial license. The final agreement must identify the relevant license paths and must not purport to relicense material for which Project Rights Holder lacks the necessary rights. No such commercial relicensing authority is granted by this discussion draft.
 
 ## 4. Patent license
 
@@ -32,11 +32,15 @@ Contributor represents that:
 
 Contributor is not required to submit Contributions, and Project Rights Holder is not required to accept, use, or distribute any Contribution.
 
-## 7. Existing contributions
+## 7. Relationship to community and commercial licensing
+
+The final signed CLA must expressly state whether the rights holder may offer the Contribution under both the community license and a separate commercial license, and must define the scope of the grant. This draft alone does not authorize any such distribution or relicensing. Contributor retains ownership unless a separate assignment is expressly and knowingly signed.
+
+## 8. Existing contributions
 
 This agreement applies only to Contributions identified and accepted after Contributor signs it, unless the parties expressly identify earlier Contributions in a signed written schedule. It does not retroactively change the license or rights applicable to existing contributions.
 
-## 8. Disclaimer and governing law
+## 9. Disclaimer and governing law
 
 Contributions are provided without warranties to the maximum extent permitted by applicable law. Governing law, notices, electronic signature method, and dispute resolution must be completed by qualified counsel before adoption.
 
