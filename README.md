@@ -31,6 +31,12 @@ The API health endpoint is `GET /api/health`. Configure exact browser origins wi
 
 The app checks `GET /api/auth/me` on startup and uses the server-issued HttpOnly session cookie. The login and registration screen calls `/api/auth/login` and `/api/auth/register`; logout revokes the session through `/api/auth/logout`. If the API/database is not configured, authentication reports that state rather than silently creating a local account. A clearly labelled demo-only path remains available for exploring the simulated prototype; demo data stays in browser storage and is not a real account or ledger balance.
 
+## Double-entry ledger foundation
+
+A private server-side ledger posting service is available at `server/ledger/service.js`. It accepts exact decimal strings (never JavaScript floating-point amounts), requires at least two entries, balances debits and credits independently for each asset, hashes canonical request payloads, and posts entries plus the final transaction status in one PostgreSQL transaction. Idempotency keys return the original posted transaction for an identical request and reject reuse with a different payload. Database triggers in migration `002_double_entry_invariants.sql` enforce account/entry asset matching, prevent edits to posted transactions, and reject incomplete or unbalanced postings at commit.
+
+This is an internal foundation only: no HTTP route exposes ledger posting, no balances or deposits/withdrawals are exposed, and all financial feature routes remain disabled. The migration is applied only when an operator runs `npm run db:migrate` with a configured PostgreSQL database. A real-money launch still requires independent security review, reconciliation, operational controls, and an appropriate regulated custody/payment integration.
+
 ## Authentication foundation
 
 - Registration and login use bcrypt password hashing and opaque random session tokens.
@@ -42,6 +48,6 @@ The app checks `GET /api/auth/me` on startup and uses the server-issued HttpOnly
 
 ## Financial safety status
 
-This is not a live financial platform. Frontend balances, prices, staking, and copy-trading remain simulated. Deposit, withdrawal, trade, and staking API routes deliberately return HTTP 503. The ledger tables are schema foundations only; there is no posting API, reconciliation process, custody provider, or real-money integration.
+This is not a live financial platform. Frontend balances, prices, staking, and copy-trading remain simulated. Deposit, withdrawal, trade, and staking API routes deliberately return HTTP 503. The ledger tables are schema foundations only; there is no public posting API, reconciliation process, custody provider, or real-money integration.
 
 Before enabling any real funds, the project still needs independent security review, robust ledger invariants and reconciliation, payment/custody provider integration, webhook signature verification and idempotency, operational monitoring, secrets management, and legal/compliance review for each operating jurisdiction. Never commit real secrets or production credentials.
