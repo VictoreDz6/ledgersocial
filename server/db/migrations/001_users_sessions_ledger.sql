@@ -1,5 +1,5 @@
 CREATE TABLE users (
-  id UUID PRIMARY KEY,
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   email VARCHAR(254) NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
   display_name VARCHAR(60),
@@ -9,7 +9,7 @@ CREATE TABLE users (
 );
 
 CREATE TABLE user_sessions (
-  id UUID PRIMARY KEY,
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
   token_hash CHAR(64) NOT NULL UNIQUE,
   expires_at TIMESTAMPTZ NOT NULL,
@@ -23,17 +23,20 @@ CREATE INDEX user_sessions_expiry_idx ON user_sessions(expires_at) WHERE revoked
 
 -- Ledger tables are schema-only at this stage. No API can post entries or move funds.
 CREATE TABLE ledger_accounts (
-  id UUID PRIMARY KEY,
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id UUID REFERENCES users(id) ON DELETE RESTRICT,
   asset_code VARCHAR(16) NOT NULL,
   account_kind VARCHAR(24) NOT NULL CHECK (account_kind IN ('available', 'locked', 'platform')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  CONSTRAINT ledger_accounts_asset_upper CHECK (asset_code = UPPER(asset_code)),
-  CONSTRAINT ledger_accounts_owner_kind UNIQUE NULLS NOT DISTINCT (user_id, asset_code, account_kind)
+  CONSTRAINT ledger_accounts_asset_upper CHECK (asset_code = UPPER(asset_code))
 );
+CREATE UNIQUE INDEX ledger_accounts_user_asset_kind_idx
+  ON ledger_accounts(user_id, asset_code, account_kind) WHERE user_id IS NOT NULL;
+CREATE UNIQUE INDEX ledger_accounts_platform_asset_kind_idx
+  ON ledger_accounts(asset_code, account_kind) WHERE user_id IS NULL;
 
 CREATE TABLE ledger_transactions (
-  id UUID PRIMARY KEY,
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   idempotency_key VARCHAR(128) NOT NULL UNIQUE,
   status VARCHAR(16) NOT NULL CHECK (status IN ('pending', 'posted', 'reversed')),
   description TEXT,
@@ -42,7 +45,7 @@ CREATE TABLE ledger_transactions (
 );
 
 CREATE TABLE ledger_entries (
-  id UUID PRIMARY KEY,
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   transaction_id UUID NOT NULL REFERENCES ledger_transactions(id) ON DELETE RESTRICT,
   account_id UUID NOT NULL REFERENCES ledger_accounts(id) ON DELETE RESTRICT,
   asset_code VARCHAR(16) NOT NULL,
