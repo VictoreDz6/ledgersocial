@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import AuthScreen from "./AuthScreen.jsx";
 import {
   Home, Users, MessageCircle, Copy, Wallet, TrendingUp, TrendingDown,
   Heart, MessageSquare, Repeat2, Plus, ArrowDownToLine, ArrowUpFromLine,
@@ -1079,6 +1080,38 @@ function LoadingScreen() {
 }
 
 export default function App() {
+  const [authState, setAuthState] = useState("checking");
+  const [currentUser, setCurrentUser] = useState(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/auth/me`, { credentials: "include" })
+      .then(async (response) => {
+        if (!active) return;
+        if (response.ok) {
+          const payload = await response.json();
+          setCurrentUser(payload.user);
+          setAuthState("authenticated");
+        } else {
+          setAuthState("unauthenticated");
+        }
+      })
+      .catch(() => { if (active) setAuthState("unauthenticated"); });
+    return () => { active = false; };
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await fetch(`${import.meta.env.VITE_API_BASE_URL || ""}/api/auth/logout`, {
+        method: "POST", credentials: "include",
+      });
+    } finally {
+      setCurrentUser(null);
+      setAuthState("unauthenticated");
+      setTab("feed");
+    }
+  };
+
   const [tab, setTab] = useState("feed");
   const [loaded, setLoaded] = useState(false);
   const [syncState, setSyncState] = useState("idle"); // idle | saving | error
@@ -1188,6 +1221,10 @@ export default function App() {
     }
   };
 
+  if (authState === "checking") return <LoadingScreen />;
+  if (authState === "unauthenticated") {
+    return <AuthScreen onAuthenticated={(user) => { setCurrentUser(user); setAuthState("authenticated"); }} onDemo={() => setAuthState("demo")} />;
+  }
   if (!loaded) return <LoadingScreen />;
 
   return (
@@ -1198,6 +1235,9 @@ export default function App() {
         <aside style={{ width: 220, padding: "20px 12px", flexShrink: 0, display: "flex", flexDirection: "column" }}>
           <div style={{ ...display, fontSize: 20, fontWeight: 700, padding: "6px 14px 20px", letterSpacing: -0.5 }}>
             Ledger<span style={{ color: T.gold }}>Social</span>
+          </div>
+          <div style={{ margin: "0 14px 14px", padding: "9px 10px", borderRadius: 9, border: `1px solid ${T.border}`, background: T.surface, fontSize: 11, color: T.muted, lineHeight: 1.5 }}>
+            {authState === "demo" ? "وضع تجريبي — بيانات محلية ومحاكاة فقط" : `حساب: ${currentUser?.display_name || currentUser?.email || "مستخدم"}`}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
             <NavItem icon={Home} label="Feed" active={tab === "feed"} onClick={() => setTab("feed")} />
@@ -1215,6 +1255,11 @@ export default function App() {
               <span style={{ width: 6, height: 6, borderRadius: "50%", background: syncState === "error" ? T.rose : syncState === "saving" ? T.gold : T.teal, flexShrink: 0 }} />
               {syncState === "error" ? "Sync failed — will retry" : syncState === "saving" ? "Saving…" : "Synced"}
             </div>
+            {authState === "authenticated" && (
+              <button onClick={handleLogout} style={{ fontSize: 11, color: T.muted, background: "transparent", border: `1px solid ${T.border}`, borderRadius: 8, padding: "6px 10px", cursor: "pointer", ...body }}>
+                تسجيل الخروج
+              </button>
+            )}
             <button
               onClick={resetDemoData}
               style={{ fontSize: 11, color: T.muted, background: "transparent", border: `1px solid ${T.border}`, borderRadius: 8, padding: "6px 10px", cursor: "pointer", ...body }}
