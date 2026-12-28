@@ -9,6 +9,8 @@ npm install
 npm run dev
 ```
 
+The Vite development server proxies `/api` requests to `http://localhost:3001` by default. Start the API in a second terminal. Override the target with `API_PROXY_TARGET` if needed. Set `VITE_API_BASE_URL` only when the API is deployed on a compatible same-site origin; production must use HTTPS for secure session cookies.
+
 ## Run the API
 
 Requirements: Node.js 20+ and PostgreSQL 14+.
@@ -24,6 +26,10 @@ npm start
 ```
 
 The API health endpoint is `GET /api/health`. Configure exact browser origins with `CORS_ORIGINS`.
+
+## Frontend authentication
+
+The app checks `GET /api/auth/me` on startup and uses the server-issued HttpOnly session cookie. The login and registration screen calls `/api/auth/login` and `/api/auth/register`; logout revokes the session through `/api/auth/logout`. If the API/database is not configured, authentication reports that state rather than silently creating a local account. A clearly labelled demo-only path remains available for exploring the simulated prototype; demo data stays in browser storage and is not a real account or ledger balance.
 
 ## Authentication foundation
 
