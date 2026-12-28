@@ -51,3 +51,13 @@ This is an internal foundation only: no HTTP route exposes ledger posting, no ba
 This is not a live financial platform. Frontend balances, prices, staking, and copy-trading remain simulated. Deposit, withdrawal, trade, and staking API routes deliberately return HTTP 503. The ledger tables are schema foundations only; there is no public posting API, reconciliation process, custody provider, or real-money integration.
 
 Before enabling any real funds, the project still needs independent security review, robust ledger invariants and reconciliation, payment/custody provider integration, webhook signature verification and idempotency, operational monitoring, secrets management, and legal/compliance review for each operating jurisdiction. Never commit real secrets or production credentials.
+
+## Licensing status — decision pending
+
+LedgerSocial is evaluating a **source-available community license plus a separate commercial license**. The intention is to permit community participation under clearly defined non-commercial/community terms, while companies operating LedgerSocial as a commercial service must first obtain a signed commercial license and operating agreement.
+
+The proposed commercial economics are **15% of Net Profit to the LedgerSocial rights holder and 85% to the operating company**. Net Profit means revenue attributable to the covered service less only documented, reasonable, directly attributable and contractually permitted costs. Reporting, payment, audit, anti-circumvention, territory, term and dispute provisions must be agreed in the signed documents.
+
+**No final license is in force through this proposal.** The AGPL text previously considered is not adopted because AGPL does not impose the proposed 15% share on every commercial user. The temporary [LICENSE status notice](./LICENSE) explains that no project-wide license grant has yet been approved. See [COMMUNITY-AND-COMMERCIAL-LICENSING-PROPOSAL.md](./COMMUNITY-AND-COMMERCIAL-LICENSING-PROPOSAL.md).
+
+Do not assume that viewing or downloading this public repository grants permission to use or operate the software. The rights holder must verify ownership and third-party rights, obtain any required contributor permissions, and have qualified counsel review the final terms before issuing a license or accepting code contributions under the new model.
