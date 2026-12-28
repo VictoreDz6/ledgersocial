@@ -55,3 +55,9 @@ Before enabling any real funds, the project still needs independent security rev
 ## License
 
 LedgerSocial is licensed under the GNU Affero General Public License, version 3 (AGPL-3.0-only). See [LICENSE](./LICENSE). If you modify the program and make it available for users to interact with over a network, section 13 requires you to offer those users access to the Corresponding Source of your modified version. Commercial use is permitted subject to the license terms.
+
+## Commercial operating model (draft)
+
+The project's proposed commercial split is **15% of Net Profit to LedgerSocial and 85% to the operating company** under a separate written agreement signed by both parties. Net Profit is calculated after only documented, reasonable, directly attributable and contractually permitted costs. The working agreement draft is [COMMERCIAL-OPERATING-AGREEMENT-DRAFT.md](./COMMERCIAL-OPERATING-AGREEMENT-DRAFT.md).
+
+This is a proposed contract term, not a condition added to AGPL-3.0-only. The AGPL license does not require every commercial user to pay this share; an unsigned draft does not bind anyone. Do not represent the 15% share as universally enforceable while the project is offered under AGPL. Any change to a source-available or dual-licensing model requires specialist legal review and a clear rights basis for all included contributions.
