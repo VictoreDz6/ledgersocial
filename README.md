@@ -48,6 +48,6 @@ This is an internal foundation only: no HTTP route exposes ledger posting, no ba
 
 ## Financial safety status
 
-This is not a live financial platform. Frontend balances, prices, staking, and copy-trading remain simulated. Deposit, withdrawal, trade, and staking API routes deliberately return HTTP 503. The ledger tables are schema foundations only; there is no posting API, reconciliation process, custody provider, or real-money integration.
+This is not a live financial platform. Frontend balances, prices, staking, and copy-trading remain simulated. Deposit, withdrawal, trade, and staking API routes deliberately return HTTP 503. The ledger tables are schema foundations only; there is no public posting API, reconciliation process, custody provider, or real-money integration.
 
 Before enabling any real funds, the project still needs independent security review, robust ledger invariants and reconciliation, payment/custody provider integration, webhook signature verification and idempotency, operational monitoring, secrets management, and legal/compliance review for each operating jurisdiction. Never commit real secrets or production credentials.
