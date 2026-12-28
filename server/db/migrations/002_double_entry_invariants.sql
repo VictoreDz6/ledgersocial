@@ -77,6 +77,10 @@ DECLARE
   target_status TEXT;
   account_asset TEXT;
 BEGIN
+  IF TG_OP = 'UPDATE' AND NEW.transaction_id <> OLD.transaction_id THEN
+    RAISE EXCEPTION 'ledger entries cannot be moved between transactions' USING ERRCODE = '55000';
+  END IF;
+
   target_transaction := CASE WHEN TG_OP = 'DELETE' THEN OLD.transaction_id ELSE NEW.transaction_id END;
 
   -- Serialize entry writes against posting; after waiting, the status is re-read under row lock.
