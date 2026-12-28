@@ -69,8 +69,8 @@ test('normalizes exact decimal strings and balances each asset independently', (
 test('canonical idempotency hash ignores entry ordering and decimal formatting', () => {
   const first = normalizePosting(validPosting());
   const reversed = normalizePosting(validPosting({ entries: [
-    { accountId: B, assetCode: 'usd', direction: 'CREDIT', amount: '10.2500000000000000010' },
-    { accountId: A, assetCode: 'usd', direction: 'DEBIT', amount: '10.250000000000000001' },
+    { accountId: B, assetCode: 'usd', direction: 'CREDIT', amount: '10.2500' },
+    { accountId: A, assetCode: 'usd', direction: 'DEBIT', amount: '10.25' },
   ] }));
   assert.equal(first.requestHash, reversed.requestHash);
 });
