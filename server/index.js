@@ -112,6 +112,21 @@ function createApp(options = {}) {
     res.status(200).json({ status: 'ok', service: 'ledgersocial-api' });
   });
 
+  // Readiness is distinct from liveness: verify a real PostgreSQL round trip.
+  // Never return connection details or raw driver errors from this public endpoint.
+  app.get('/api/ready', async (req, res) => {
+    if (!dbConfigured) {
+      return res.status(503).json({ status: 'not_ready', database: 'not_configured' });
+    }
+    try {
+      await pool.query('SELECT 1');
+      return res.status(200).json({ status: 'ready', database: 'connected' });
+    } catch (error) {
+      console.error('Database readiness check failed');
+      return res.status(503).json({ status: 'not_ready', database: 'unavailable' });
+    }
+  });
+
   app.post('/api/auth/register', authLimiter, requireTrustedOrigin, requireDatabase, async (req, res, next) => {
     try {
       const email = normalizeEmail(req.body?.email);
