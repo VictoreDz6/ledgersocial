@@ -3,6 +3,8 @@ name: Bootstrap audited npm lockfiles
 on:
   push:
     branches: ["chore/commit-audited-lockfiles"]
+  pull_request:
+    branches: ["main"]
 
 permissions:
   contents: write
