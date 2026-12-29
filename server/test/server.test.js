@@ -19,6 +19,27 @@ test('health endpoint responds and includes security headers', async () => {
   });
 });
 
+test('readiness endpoint confirms a PostgreSQL round trip', async () => {
+  const pool = { async query(sql) {
+    assert.equal(sql, 'SELECT 1');
+    return { rows: [{ '?column?': 1 }] };
+  } };
+  await withServer(createApp({ pool, dbConfigured: true }), async (url) => {
+    const response = await fetch(`${url}/api/ready`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { status: 'ready', database: 'connected' });
+  });
+});
+
+test('readiness endpoint fails closed when database is unavailable', async () => {
+  const pool = { async query() { throw new Error('sensitive driver detail'); } };
+  await withServer(createApp({ pool, dbConfigured: true }), async (url) => {
+    const response = await fetch(`${url}/api/ready`);
+    assert.equal(response.status, 503);
+    assert.deepEqual(await response.json(), { status: 'not_ready', database: 'unavailable' });
+  });
+});
+
 test('financial routes fail closed', async () => {
   await withServer(createApp(), async (url) => {
     for (const route of ['/api/withdrawals', '/api/deposits', '/api/trades', '/api/staking']) {
